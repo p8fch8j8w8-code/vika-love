@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя ❤️</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#160b20,#42152f,#180e29);
+  color:white;
+  font-family:Georgia,serif;
+  text-align:center;
+  overflow-x:hidden;
+}
+.container {
+  max-width:650px;
+  margin:auto;
+  padding:65px 22px;
+  position:relative;
+  z-index:2;
+}
+h1 {
+  color:#ffb5d2;
+  font-size:clamp(30px,8vw,48px);
+  text-shadow:0 0 25px #ff5b9c;
+  animation:glow 2s infinite alternate;
+}
+.intro { font-size:19px; line-height:1.7; }
+.card {
+  margin:20px 0;
+  padding:22px 15px;
+  border:1px solid #ff8cbb55;
+  background:#ffffff0d;
+  border-radius:20px;
+  backdrop-filter:blur(8px);
+  font-size:19px;
+  animation:appear 1.5s both;
+  box-shadow:0 0 20px #ff4d8720;
+}
+.card:hover { transform:scale(1.04); }
+.heart {
+  position:fixed;
+  bottom:-40px;
+  color:#ff77ad;
+  animation:float 7s linear infinite;
+  pointer-events:none;
+  z-index:1;
+}
+@keyframes float {
+  0% { transform:translateY(0) rotate(0);opacity:0; }
+  20% { opacity:1; }
+  100% { transform:translateY(-110vh) rotate(360deg);opacity:0; }
+}
+@keyframes glow {
+  from { text-shadow:0 0 8px #ff5b9c; }
+  to { text-shadow:0 0 30px #ff5b9c; }
+}
+@keyframes appear {
+  from {opacity:0;transform:translateY(25px);}
+  to {opacity:1;transform:translateY(0);}
+}
+.final {
+  margin-top:45px;
+  font-size:25px;
+  color:#ffc2dc;
+  line-height:1.6;
+}
+button {
+  background:#ff75ad;
+  border:0;
+  padding:15px 28px;
+  border-radius:30px;
+  color:white;
+  font-size:17px;
+  cursor:pointer;
+  margin-top:20px;
+  box-shadow:0 0 20px #ff75ad80;
+}
+#secret {display:none;margin-top:25px;font-size:21px;color:#ffd2e4;}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>♡ Для самой прекрасной ♡</h1>
+  <p class="intro">
+    Я хочу сказать тебе кое-что...
+    Ты даже не представляешь, насколько ты прекрасна ❤️
+  </p>
+
+  <div class="card">🌹 Ты самая красивая и добрая.</div>
+  <div class="card">✨ Твоя красота сносит меня с ног, нет ничего красивее тебя... </div>
+  <div class="card">🌌 Твои глаза красивее миллионов звёзд.</div>
+  <div class="card">💗 Твоя улыбка — отдельный вид искусства.</div>
+  <div class="card">🦋 В тебе прекрасно абсолютно всё.</div>
+  <div class="card">❤️ Ты делаешь меня счастливее всех на свете.</div>
+
+  <div class="final">
+    Знаешь, почему ты особенная?<br>
+    Потому что такой, как ты, больше нет.
+    <br>♡
+  </div>
+
+  <button onclick="document.getElementById('secret').style.display='block';this.style.display='none'">
+    Нажми сюда ❤️
+  </button>
+
+  <div id="secret">
+    💞I love you💞
+    <br><br>Обнимаю и целую❤️
+  </div>
+</div>
+
+<script>
+const symbols=['❤️','💗','💕','💖','♡','✨'];
+function createHeart(){
+  const h=document.createElement('div');
+  h.className='heart';
+  h.innerText=symbols[Math.floor(Math.random()*symbols.length)];
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(15+Math.random()*25)+'px';
+  h.style.animationDuration=(5+Math.random()*5)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),10000);
+}
+setInterval(createHeart,350);
+</script>
+</body>
+</html>
